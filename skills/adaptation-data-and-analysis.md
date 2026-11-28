@@ -24,6 +24,9 @@ for the result, `get_block_values` for the band, `get_view_overlay` and `get_vie
 >    corrected mm match how far, and in which direction, the part really lies from where it was taught.
 > 5. On each view's photo the mark (green cross) sits on the feature, close to the taught point (blue ring).
 > 6. The weld lands on the seam. Only you can see this.
+>
+> Per axis, in your answer: `X: Corrected <mm>` · `Y: NotCorrected` · `Z: Unknown`, as the result gives them. `NotCorrected`
+> (no anchor wrote the axis) and `Unknown` (no anchor observed it) are never a measured 0 mm.
 
 **"It blocked: the part sits 12 mm from the taught position"** (reason `tolerance_band`):
 
