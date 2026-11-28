@@ -106,6 +106,9 @@ Reading `/v1/players` taken a few seconds apart:
 | `The web view keeps failing` / `Microsoft Edge WebView2 Runtime is not installed` | Windows | WebView2 Runtime missing or crashing | the person installs or repairs the WebView2 Runtime from Microsoft |
 | `The debug port is in use` | Windows | another program holds 9222 or 9223 | start with other `--debug-port` / `--debug-http-port` values (they must differ) |
 
+A fault fixed in an rw2 version newer than the station's needs a station update: load `updates-and-versions`, which says how
+the person applies it and how to undo it.
+
 ## What to send us
 
 - The host and the Player's version, and the rw2 version (`<url>/version`).
