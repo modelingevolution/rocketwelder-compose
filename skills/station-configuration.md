@@ -7,18 +7,19 @@ triggers: [settings, configuration, station defaults, initial settings, program 
 
 ## When Claude changes a setting
 
-Claude changes a setting only when the person asks for that change; never passes `confirmRealRobot`. Every change below can be
-undone. Before a change, read the current value and tell it to the person: for station defaults and photo timing, that value is
-the undo.
+Claude changes a setting only when the person asks for that change; never passes `confirmRealRobot`. Before a change, read the
+current value and where it comes from (its layer or source) and tell both to the person: the undo depends on them. Station defaults
+and photo timing keep no history.
 
 ## Undoing a change
 
 | Change | How to undo it |
 |---|---|
-| `set_station_default` | `set_station_default` with the value read before. `clear_station_default` returns the built-in, not the previous value. Station defaults keep no history |
-| `clear_station_default` | `set_station_default` with the value read before |
-| `set_program_default`, `reset_program_defaults` | Each is one step of the program's history (`get_program_history`). The person clicks Undo / Cofnij in the program editor; it takes back the newest step first, so the person checks that its tooltip ("Undo: <step>") names this change. Or Claude sets the old value back with `set_program_default` (from `get_program_defaults` before the change). Undo is refused while the program runs |
-| `set_calibration_photo_timing` | `set_calibration_photo_timing` with the two values read before (`get_calibration_photo_timing`). Once saved, the timing cannot return to the configuration-file or built-in value; nothing clears it |
+| `set_station_default` | Layer before the change `builtIn`: `clear_station_default`. Layer `station`: `set_station_default` with the value read before. (Writing a built-in value back would pin it on the station, where it no longer follows the built-in.) |
+| `clear_station_default` | `set_station_default` with the value read before (its layer was `station`) |
+| `set_program_default` | One step of the program's history (`get_program_history`). The person clicks Undo / Cofnij in the program editor; it takes back the newest step first, so the person checks that its tooltip ("Undo: <step>") names this change. Or Claude sets the old value back with `set_program_default` (from `get_program_defaults` before the change). Undo is refused while the program runs |
+| `reset_program_defaults` | One history step: the editor's Undo, as above. Or `set_program_default` for each key whose value the reset changed (from `get_program_defaults` before the reset) |
+| `set_calibration_photo_timing` | Only when both sources read before were `Saved`: `set_calibration_photo_timing` with those two values. A source of `ConfigFile`, `BuiltIn` or `Robot` cannot be restored by any tool: the change saves a value on the station for good, and a `Robot` source (the robot's own settle delay is larger) hides the station's configured value. Say so before the change; until `clear_calibration_photo_timing` exists, that undo needs RocketWelder |
 | `start_pipeline` | `stop_pipeline` |
 | `stop_pipeline` | `start_pipeline` |
 
@@ -105,5 +106,5 @@ Ask RocketWelder for these. Say the setting, the value wanted and why.
 | Tool | Effect | Endpoint | Owner |
 |---|---|---|---|
 | `undo_program_edit` | change | rw2 `POST /api/programs/{id}/undo` exists (the editor's Undo), marked `.ForAgents("undo_program_edit", ToolEffect.Change)` | rw2 |
-| `get_station_defaults_history` | read | new: station defaults are kept in the runtime configuration file, with no history | rw2 |
-| `clear_calibration_photo_timing` | change | new `DELETE /api/station/guided-calibration/settle`: back to the configuration-file or built-in value | rw2 |
+| `get_station_defaults_history` | read | new `GET /api/station/programming-defaults/history`: station defaults are kept in the runtime configuration file, with no history | rw2 |
+| `clear_calibration_photo_timing` | change | new `DELETE /api/station/guided-calibration/settle`: back to the configuration-file or built-in value; the answer also gives the configured value under a `Robot` floor | rw2 |
