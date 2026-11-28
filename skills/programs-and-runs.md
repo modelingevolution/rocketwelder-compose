@@ -1,12 +1,46 @@
 ---
 name: programs-and-runs
 description: How a RocketWelder program is built (repositories, programs, blocks, points, values and their defaults), how to read it, how it is compiled, run and watched, and what a run's states and refusals mean. On a Real station you read and explain; the person runs and stops.
-triggers: [program, block, program tree, points, block values, program defaults, compile, run program, dry run, run failed, run cancelled, run progress, program history, check program]
+triggers: [program, block, program tree, points, block values, program defaults, compile, run program, run it again, start the program, dry run, run failed, why did the run fail, run stopped, run refused, Pause, run cancelled, run progress, where does this value come from, what changed, program history, check program, etag]
 ---
 # Programs and runs
 
 Related skills (`load_skill`): `offline-programming` (a program from a part's seams, on a twin), `adaptation-setup` (an
 Adaptation block's views and marks), `troubleshoot-devices` (a run stopped by a robot or welder fault).
+
+## Answers to tell the person whole
+
+Give the person the block that fits the question, with every fact in it, then the details from the sections below.
+
+**"Run it again" / "start it" on a `Real` station:**
+> I do not call `run_program` on a real cell. You press **Run** in the program editor on the station; **STOP** stops it. I
+> can read the run while it goes and explain it.
+
+**Why a run failed:**
+> `get_program_status` shows the station's Last Error. `get_run_progress` shows one row per block: the `Failed` block is where
+> it stopped, `Interrupted` blocks were stopped while working, `NotRun` blocks were never reached. The Last Error is right only
+> for the program's latest run; for an older run, open `/program-executions/<run id>`, which shows that run's own error. A
+> robot or welder fault: `troubleshoot-devices`. A blocked or rejected adaptation: `adaptation-data-and-analysis`.
+
+**A run refused by a Pause:**
+> The run was refused before anything moved (409). A real run started through the MCP is refused while the program has an
+> enabled Pause block, and any run is refused while another is already in progress. I switch the Pause off
+> (`set_block_enabled`) only if you ask; to undo, switch it on again. Or the run goes dry.
+
+**Where a value comes from:**
+> `get_block_values` shows the value the block stores and the one the run uses, with its layer: block → program default →
+> built-in, the first that sets it. `get_program_defaults` shows each program default with the station's value beside it.
+> Station defaults reach a program only when it is created or its defaults are reset.
+
+**What changed in a program:**
+> `get_program_history` lists every edit as one commit, newest first: time, sha, description; an agent's edit reads "… via
+> API". A deleted program's history is read with its `repositoryId`.
+
+**Compile after an edit:**
+> I edit only when you ask. Every block edit needs the etag from `get_program_tree` or the previous edit; a stale etag is
+> refused with 409, then I read the tree again and repeat. `set_program_default` / `reset_program_defaults` need the etag from
+> `get_program_defaults` and recompile the program. `set_block_value` takes effect on the next run with no compile. After a
+> block or point edit, `compile_project`; if it answers "still running", `get_compile_status`.
 
 ## Rules
 
