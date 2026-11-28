@@ -21,8 +21,9 @@ All three are offered on the station AutoUpdater's Apps page.
 - Never move a `Real` robot; never pass `confirmRealRobot`.
 - Installing, updating, restarting a Player and its Neuron address are the person's: no tool of yours does them.
 - Never call `POST /v1/input`: a synthetic tap can press a button that moves the robot.
-- Never call `POST /v1/players/{id}/url`: it cannot be undone from here, because `/v1/players` shows the url with its stream token
-  redacted.
+- `POST /v1/players/{id}/url` only when the person asks. It cannot be undone from here: `/v1/players` shows the url with its
+  stream token redacted, so read and note the current page first. The person restores it by restarting the Player (on the Linux
+  kiosk: restarting the device): the new page load creates every player again with rw2's own url.
 - Device faults seen through the Player (robot, welder, pipelines, rw2 overlay rate, red bar): load the `troubleshoot-devices`
   skill.
 
