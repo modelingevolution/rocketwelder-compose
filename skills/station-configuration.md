@@ -1,7 +1,7 @@
 ---
 name: station-configuration
-description: Where each RocketWelder station setting lives (settings pages, station and program defaults, devices, pipelines, configuration files), what the important ones do and their defaults, which the person changes in the UI and which need RocketWelder, and when Claude may change one.
-triggers: [settings, configuration, station defaults, initial settings, program defaults, devices page, pipelines, calibration photos, language, plugins, appsettings, change a setting, camera configured, is the camera configured right, device settings, device properties, device configuration]
+description: Where each RocketWelder station setting lives (settings pages, station and program defaults such as the speeds and tolerances new programs start with, devices, pipelines, configuration files), what the important ones do and their defaults, which the person changes in the UI and which need RocketWelder, and when Claude may change one.
+triggers: [settings, configuration, station defaults, initial settings, program defaults, devices page, pipelines, calibration photos, language, plugins, appsettings, change a setting, camera configured, is the camera configured right, device settings, device properties, device configuration, default speed, speed of new programs, what speed do new programs move at, default tolerance, new program defaults]
 ---
 # Station configuration
 
