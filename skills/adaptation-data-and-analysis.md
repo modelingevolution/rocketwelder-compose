@@ -136,7 +136,7 @@ person re-captures each one (`adaptation-setup`: Move joint, then Re-capture) an
 
 ## What to send us when the correction is not good
 
-Collect these and give them to the person as one message to send to their RocketWelder contact:
+Collect these and give them to the person as one message to send to RocketWelder support:
 
 1. The rw2 version: the person opens `<station address>/version` in a browser (`version`, `gitSha`).
 2. The program id, the Adaptation block id and the run id.
@@ -150,3 +150,5 @@ Collect these and give them to the person as one message to send to their Rocket
 9. What the person saw: where the weld landed against the seam, in mm and direction, and what was different about the part.
 
 The photos show the part: the person decides whether they may be sent.
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

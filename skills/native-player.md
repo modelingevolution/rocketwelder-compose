@@ -115,3 +115,5 @@ the person applies it and how to undo it.
 - The time, with the time zone, and the page that was open.
 - Windows: `client.log` and `client.log.1`.
 - With `--debug`: `/v1/players` read twice a few seconds apart, and `/v1/screenshot.png`.
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

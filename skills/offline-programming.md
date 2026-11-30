@@ -128,3 +128,7 @@ Each seam has a `verdict`:
 
 Report: seams planned / unreachable, planning seconds and checks, the overrides you gave and why, the run's outcome and time,
 and seams `Done` of all seams. List every seam that is not `Done` with its `failure` or its `coveredMm`.
+
+## Support
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

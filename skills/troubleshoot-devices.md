@@ -143,3 +143,5 @@ A tagged Modbus device maps names (tags) to registers; tags are on the device's 
 When a fault is not in this skill or does not clear: the station's `version` and `gitSha`, the time (with time zone), the exact
 error text, `get_program_status` / `get_run_progress` of the run, the device's line from `list_devices`, and what the pendant or
 the welder's front panel shows. The station's own log is not reachable from here; we read it from the station.
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

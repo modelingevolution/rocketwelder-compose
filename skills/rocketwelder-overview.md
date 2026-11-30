@@ -76,3 +76,7 @@ A question that spans two rows: load both.
 1. `list_stations` → the selected station, its `kind` and `url`.
 2. `list_devices` → the devices and whether each is connected.
 3. The rw2 version: `get_station_version` when your tool list has it, else the person opens `<url>/version`.
+
+## Support
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

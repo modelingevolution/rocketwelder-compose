@@ -95,6 +95,8 @@ The person cannot change these: they live in files on the station, and the stati
 
 Ask RocketWelder for these. Say the setting, the value wanted and why.
 
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.
+
 ## Missing read tools
 
 | Tool | Effect | Endpoint | Owner |

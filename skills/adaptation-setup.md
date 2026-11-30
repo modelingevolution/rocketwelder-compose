@@ -207,3 +207,6 @@ The station UI may be in Polish. The labels this skill names:
 | bug-079, before rw2 2.93.0 | A circle (or any mark) does not appear after the drag. It appears after a page reload | **Do not mark it again.** Reload the page (F5): the mark is saved and shows after the reload. Say both, even when nothing can be read from the station yet. |
 | bug-080, before rw2 2.93.0 | A new Adaptation block lands at the top of the program, not above the selected block | Move it with the block's ↑ / ↓ to where it belongs. |
 
+## Support
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.
