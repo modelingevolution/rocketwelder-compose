@@ -181,3 +181,7 @@ them.
 
 `get_program_history` lists every edit as one commit. An agent's edit reads "… via API". A deleted program's history is
 read with the `repositoryId`.
+
+## Support
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.

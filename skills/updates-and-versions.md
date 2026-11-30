@@ -88,6 +88,8 @@ Update all click clears the update log. Have the person copy or photograph both 
 5. The time of the update and whether a program was running.
 6. The Claude bundle version, when the problem is in Claude's connection to the station.
 
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.
+
 ## Missing read tools
 
 Claude cannot read these itself. Until the tools exist, the person reads them as above.

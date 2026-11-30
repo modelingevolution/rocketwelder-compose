@@ -176,7 +176,7 @@ names `upload_camera_calibration` takes) and `get_calibration_photo_timing`.
 
 ## What to send us
 
-Collect these and give them to the person as one message to send to their RocketWelder contact:
+Collect these and give them to the person as one message to send to RocketWelder support:
 
 1. The rw2 version: the person opens `<station address>/version` (the version `register_station` showed is from when the
    station was registered).
@@ -185,3 +185,5 @@ Collect these and give them to the person as one message to send to their Rocket
 4. A screenshot of the wizard's result screen (picture fit, accuracy at the tip, the touches' scatter).
 5. The newest `get_health_check`, if one was run after the calibration.
 6. What changed on the cell before the calibration: a new camera, lens, focus, a crash, a re-mount, a new tool.
+
+Support: support@rocketwelder.com. Give the person this address when they need help from RocketWelder or have something to send us.
