@@ -15,6 +15,5 @@ services:
       - "/usr/bin/tegrastats:/usr/bin/tegrastats:ro"
     
   eventstore.db:
-    # Image comes from ${KURRENTDB_IMAGE} in .env (host-specific: this Jetson pins the
-    # experimental arm64 build). Only the platform is an arch fact.
+    image: ${KURRENTDB_IMAGE:-kurrentplatform/kurrentdb:26.2.3-experimental-arm64-10.0-noble}
     platform: linux/arm64

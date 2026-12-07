@@ -73,7 +73,7 @@ services:
   eventstore.db:
     # KurrentDB (formerly EventStoreDB). KurrentDB reads the existing EventStoreDB /
     # earlier-KurrentDB data directory in place — no chunk/index conversion.
-    image: ${KURRENTDB_IMAGE:-kurrentplatform/kurrentdb:26.1.0}
+    image: ${KURRENTDB_IMAGE:-kurrentplatform/kurrentdb:26.2.3-x64-10.0-noble}
     container_name: eventstore
     restart: unless-stopped
     user: root
