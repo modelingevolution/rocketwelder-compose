@@ -60,7 +60,7 @@ docker compose logs -f
 
 ### EventStore Database
 - **URL**: http://localhost:2113 (localhost only)
-- **Image**: `eventstore/eventstore:24.10.5`
+- **Image**: `kurrentplatform/kurrentdb:26.2.3-x64-10.0-noble`
 - **Features**: Event sourcing, projections, HTTP API
 
 ## 📚 Station skills
