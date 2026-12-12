@@ -45,6 +45,11 @@ services:
       # breaks in an air-gapped LAN). Persisting it keeps installs air-gap-safe + fast-booting.
       - "/var/docker/data/app/plugins:/app/plugins"
       - "/var/docker/data/app/repositories:/repositories"
+      # Program builds (dotnet publish of a program's csproj) restore their NuGet packages into the container's
+      # global packages folder. Without this mount it lives in the container layer: every recreate (each update)
+      # threw the packages away and the next compilation downloaded them again (lab neuron, 2.96.0: 58 packages,
+      # 443 MB) - slow, and it fails in an air-gapped LAN. Persisted like plugins and repositories.
+      - "/var/docker/data/app/nuget-packages:/root/.nuget/packages"
       - "/var/docker/data/app/calibration:/var/docker/data/rocketwelder/app/calibration"
       - "/run/udev:/run/udev:ro"
       - "/var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket"
