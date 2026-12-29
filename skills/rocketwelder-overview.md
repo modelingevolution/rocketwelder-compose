@@ -27,7 +27,7 @@ This skill is the index. Load the skill the routing table names, then work from 
 `list_stations` lists the stations; `select_station` picks the one every other tool acts on. Each station's `kind` is `Real` (a
 real cell) or `Simulator` (a twin).
 
-Codex reads a server's tool list only when a connection opens; it does not read it again after select_station (seen 2026-12-28 with Codex 0.170.0, mcp issue 376), so the selected station's own tools never reach a Codex agent that way. A Codex agent that needs a station's own tools gets a registration of mcp-rocketwelder pinned to that station: the station in the registration's environment (RocketWelder__BaseAddress, Station__Kind, Station__Name), so its tools are in the list from the start.
+Codex reads a server's tool list only when a connection opens; it does not read it again after `select_station` (seen 2026-12-28 with Codex 0.170.0, `mcp` issue 376), so the selected station's own tools never reach a Codex agent that way. A Codex agent that needs a station's own tools gets a registration of `mcp-rocketwelder` pinned to that station: the station in the registration's environment (`RocketWelder__BaseAddress`, `Station__Kind`, `Station__Name`), so its tools are in the list from the start.
 
 - You never move a `Real` robot. The MCP refuses robot moves on a `Real` station. Never pass `confirmRealRobot`.
 - On a `Real` station the person moves the robot, runs programs and presses the station's reset buttons.
